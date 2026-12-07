@@ -8,8 +8,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.gian.perpustakaanmini.navigation.LibraryNavGraph
+import com.gian.perpustakaanmini.data.sampleBooks
 import com.gian.perpustakaanmini.ui.theme.PerpustakaanMiniTheme
+import com.gian.perpustakaanmini.ui.theme.StateDemoScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,11 +19,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             PerpustakaanMiniTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    // Menggunakan innerPadding dengan membungkusnya di Modifier
                     androidx.compose.foundation.layout.Box(
                         modifier = Modifier.padding(innerPadding)
                     ) {
-                        LibraryNavGraph()
+                        // Mengirim sampleBooks ke StateDemoScreen
+                        StateDemoScreen(books = sampleBooks)
                     }
                 }
             }
